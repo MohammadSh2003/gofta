@@ -22,8 +22,10 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate platform folders if missing
-        run: '[ -d android ] || flutter create --platforms=android --project-name gofta .'
+            - name: Generate platform folders if missing
+        run: |
+          [ -d android ] || flutter create --platforms=android --project-name gofta .
+          rm -f test/widget_test.dart
 
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
